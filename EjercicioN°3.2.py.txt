@@ -1,0 +1,27 @@
+from abc import ABC, abstractmethod
+
+# Ejemplo usando abstracción en Python
+
+# Clase abstracta Instrumento
+class Instrumento(ABC):
+    @abstractmethod
+    def tocar(self):
+        # este método lo deben implementar las clases hijas
+        pass
+
+
+# Clase hija Guitarra
+class Guitarra(Instrumento):
+    def tocar(self):
+        return "Tocando acordes de guitarra"
+
+
+# Clase hija Piano
+class Piano(Instrumento):
+    def tocar(self):
+        return " Tocando melodías en el piano"
+
+
+instrumentos = [Guitarra(), Piano()]  # lista con guitarra y piano
+for inst in instrumentos:
+    print(inst.tocar())  # cada instrumento toca de manera diferente

@@ -1,0 +1,39 @@
+# Ejemplo usando herencia en Python
+
+# Clase padre Vehiculo
+class Vehiculo:
+    def __init__(self, marca, año):
+        self.marca = marca
+        self.año = año
+
+    def descripcion(self):
+        return f"{self.marca}, año {self.año}"
+
+
+# Clase hija Auto que hereda de Vehiculo
+class Auto(Vehiculo):
+    def __init__(self, marca, año, combustible):
+        # usamos super() para llamar al constructor de la clase padre
+        super().__init__(marca, año)
+        self.combustible = combustible
+
+    def descripcion(self):
+        return f"Auto: {self.marca} ({self.año}), Combustible: {self.combustible}"
+
+
+# Clase hija Moto que también hereda de Vehiculo
+class Moto(Vehiculo):
+    def __init__(self, marca, año, cilindrada):
+        super().__init__(marca, año)
+        self.cilindrada = cilindrada
+
+    def descripcion(self):
+        # sobrescribimos el método para añadir la cilindrada
+        return f"Moto: {self.marca} ({self.año}), {self.cilindrada} cc"
+
+
+a1 = Auto("Toyota", 2020, "Gasolina")
+m1 = Moto("Yamaha", 2019, 150)
+
+print(a1.descripcion())  # muestra la info del auto
+print(m1.descripcion())  # muestra la info de la moto

@@ -1,0 +1,27 @@
+from abc import ABC, abstractmethod
+
+# Ejemplo usando abstracción en Python
+
+# Clase abstracta Animal (no se puede crear un objeto de esta clase directamente)
+class Animal(ABC):
+    @abstractmethod
+    def sonido(self):
+        # este método lo deben implementar las clases hijas
+        pass
+
+
+# Clase hija Perro que hereda de Animal
+class Perro(Animal):
+    def sonido(self):
+        return "Guau!"
+
+
+# Clase hija Gato que hereda de Animal
+class Gato(Animal):
+    def sonido(self):
+        return "Miau!"
+
+
+animales = [Perro(), Gato()]  # lista con un perro y un gato
+for a in animales:
+    print(a.sonido())  # cada objeto responde de forma diferente
